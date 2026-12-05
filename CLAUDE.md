@@ -56,7 +56,7 @@ Update CLAUDE.md (same commit as the code change) when any of the following chan
 
 # Security scanning
 ./mvnw verify -DskipTests                      # Run SpotBugs + Find Security Bugs (skip tests for speed)
-./mvnw dependency-check:check                  # Run OWASP dependency CVE scan (slow, needs NVD download)
+./mvnw dependency-check:check                  # Run OWASP dependency CVE scan (slow, needs NVD download and NVD_API_KEY env var)
 
 # Merge a reviewed PR (see Workflow): checks the Reviewed: SHA and CI, merge commit, cleans up branches
 bin/merge-pr.sh <PR number>
@@ -193,7 +193,7 @@ LF everywhere except `*.cmd`/`*.bat`. `.gitattributes` and `.editorconfig` decid
 
 ### CI and dependencies
 
-Dependabot (`.github/dependabot.yml`) opens monthly PRs to bump the GitHub Actions used in the workflows and the Maven dependencies/plugins in `pom.xml` (grouping: see the file). It does not replace `./mvnw dependency-check:check`: that plugin has no execution bound to the lifecycle, so neither `verify` nor CI runs it; run it manually before releases.
+Dependabot (`.github/dependabot.yml`) opens monthly PRs to bump the GitHub Actions used in the workflows and the Maven dependencies/plugins in `pom.xml` (grouping: see the file). It does not replace `./mvnw dependency-check:check`: that plugin has no execution bound to the lifecycle, so neither `verify` nor CI runs it; run it manually before releases, with a free NVD API key in the `NVD_API_KEY` environment variable (13.0.0 fails without one; see the comment in `pom.xml`).
 
 ### Version number and release
 
