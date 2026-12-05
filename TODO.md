@@ -330,3 +330,41 @@ Release 1.1.8
 - details.html
   - section For developers: there are more relevant files
   
+==================
+## What I learned today: save to this project?
+At \\wsl.localhost\Ubuntu\home\geert\git\soop_web_wp\docs there is a What I learned today file which should be part of home project / LLM wiki?
+
+### The Home Repo
+See Matt Pocock: https://www.aihero.dev/the-home-repo-pattern
+
+Matt Pocock has written on the Home Repo in https://www.aihero.dev/the-home-repo-pattern (including even a grilling prompt if you want to set up your own Home Repo). This looks very interesting to me, but there is one thing which may be a (personal) problem.
+- One project (DedupEndNote) has always been developed on a Windows 11 PC in C:\Users\geert\git\DedupEndNote-1
+- A more recent project (soop_web_wp) has been developed under WSL on the same PC: \\wsl.localhost\Ubuntu\home\geert\git\soop_web_wp
+I really like the WSL way and I think it offers a number of advantages. For the second project VS Code and Claude Code have been set up satisfactory. The only thing missing up to now is a desktop program voor Github (Github Desktop), but not sure if this should be considered a problem.
+I think that it would be best to create all projects (including the new home repo) in the same way.
+Can you advise on this?
+==================
+/wayfinder Working on issue #137 I have written some information under "Preliminary analysis". Some of the things which are apparent:
+- we don't have a (easy) way to see what the different parts of our deduplication algorithm contribute to the global result "these 2 bibliographicItems are duplicates" or to the intermediate results "these 2 bibliographicItems which up to step X-1 are duplicates, are also duplicates according to step X". Let's concentrate for now on the different steps within each of the steps. For instance the DefaultJournalComparisonService::compare. There is a comparison by JaroWinkler Similarity, and then with possibly 3 patterns. We do not know how often each of these patterns matches in case of duplicates.
+There has been done some preliminary work with the MemoryAppender, TraceLogCapture, and the sprinkled log.traces within the relevant functions.
+
+- we probably don't have a easy way to compare 2 alternatives for a certain step or for a part of a step. As an example of a part of a step: consider another pattern used to compare journals in step 4.
+
+Both cases concern pluggability of some functions, and analysis of results and log files (?)
+There is some code to experiment with alternative implementations.
+Log files can probably not be used as such: there is a rolling log file, the size of an individual log file is probably to small to capture all input (take e.g. BIG_SET validation file), the choice and names of these log files  probably would have to be determined within the (test/experiment) code, the format of the log files should consider the later analysis.
+Analysis of the log files (with the tracing messages) should be possible? External programs may be necessary for the analysis (Exel, relational database, ...)
+
+Complicating factors:
+- there are some open issues which partly overlap with the above?
+- the latest architecture review at @docs/architecture-review-2026-11-12.html is still open, only candidate 2 has been handled. Some of the other candidates may overlap or interfere with the above.
+
+This is quite a big story, and there are a fair amount of open issues (and some overlap with this story). And we want to make a new release.
+Please advise.
+------------
+The current program in its default form deduplicates the bibliographic items of an input file, with intermediate results as (1) bibliographic item x IS a duplicate of bibliographic item Y or (2) IS NOT a duplicate of any bibliographic item. So it uses a binary decision. One possible alternative would be to add as outcome: (3) bibliographic item X is probably / possibly a diplicate of bibliographic item Z (or even use diferent levels of probability). The user 
+
+Within LLMs decision models like Jev or Laya are a recent addition. The Noul (YesNoQuestion) outcome type is comparable with the outcome of our DuplicateMatcher::areDuplicates method. If we would expand the program so that e.g. the Mark Mode could  also say if 2 bibliographic items are probably duplicates of each other, then this would be comparable to the Score outome type of those decision models.
+In this sense these decision models could be an interesting alternative implmentation to examine.
+However: the number of pairs of bibliographic items that we will have to offer to the models could be prohibitive (too expensive with Jev, too slow for Laya). But most of the possible pairs within that Cartesian product are a clear waste of effort: a preprocessing comparison could weed them out (e.g. if year of publication is more than 1 year apart).
+Do you think we should research these decision model for this project?

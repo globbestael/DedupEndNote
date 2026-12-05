@@ -130,7 +130,7 @@ class JournalsNormalizationServiceTest {
 					// "Anatomical Record Part A Discoveries in Molecular Cellular Evolutionary Biology",
 					"Anatomical Record",
 					"Part A Discoveries in Molecular Cellular Evolutionary Biology"))
-
+   
 		// @formatter:on
 		);
 	}

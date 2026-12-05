@@ -217,7 +217,9 @@ class ValidationTests extends AbstractIntegrationTest {
 	 * For the validation sets in checkAllTruthFiles this is ca 740 journals.
 	 * This is a small set of all journals
 	 * 
-	 * The following list of questions and thinking about prefilling these caches when then journal names are normlaized, seems superfluous:
+	 * The following comments (pre november 2026) may not be accurate (see issue #137)
+	 * 
+	 * The following list of questions and thinking about prefilling these caches when then journal names are normalized, seems superfluous:
 	 * - do we know how many patterns are available in the caches?
 	 * - do we know how many cache hits there are?
 	 * - are the caches filled for all runs (i.e. cleared only once a month?)
@@ -226,7 +228,7 @@ class ValidationTests extends AbstractIntegrationTest {
 	 * - the different caches have duplicate patterns?
 	 * - should a journal get a list of UNIQUE patterns
 	 * - the length criteria could be part of the caches: if a journal name > 10 then the compareJournals_FirstAsInitialism pattern 
-	 *   should not be added,   and the call for the bibliographicItem comparison j1 <-> j2 could call all available patterns 
+	 *   should not be added, and the call for the bibliographicItem comparison j1 <-> j2 could call all available patterns 
 	 *   short circuiting on the first true
 	 * 
 	 * Superfluous given the small number of patterns:
