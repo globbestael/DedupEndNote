@@ -273,9 +273,16 @@
 				<configuration>
 					<!-- Fail on CVSS score >= 7 (High). Adjust if false positives accumulate. -->
 					<failBuildOnCVSS>7</failBuildOnCVSS>
-					<!-- Register a free NVD API key at https://nvd.nist.gov/developers/request-an-api-key
-					     and pass it via -DnvdApiKey=... or set NVD_API_KEY env var to avoid rate-limiting. -->
-					<!-- <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey> -->
+					<!-- An NVD API key is required in practice. Register a free key at
+					     https://nvd.nist.gov/developers/request-an-api-key and set it in the NVD_API_KEY
+					     environment variable (or pass -DnvdApiKey=...). Never put the key itself in this file.
+					     Version 13.0.0 has a bug: without a key it sends an empty string as the key and the
+					     NVD update fails with "Invalid API Key, length of 0 too short"
+					     (https://github.com/dependency-check/DependencyCheck/issues/8715).
+					     Without a key, older versions only rate-limited the (very slow) download.
+					     If NVD_API_KEY is unset, Maven leaves the literal text ${env.NVD_API_KEY} here, which
+					     fails the same way; this plugin only runs manually, so no other build is affected. -->
+					<nvdApiKey>${env.NVD_API_KEY}</nvdApiKey>
 					<!-- Sonatype OSS Index requires authentication and rate-limits anonymous use;
 					     NVD is sufficient as the primary vulnerability source. -->
 					<ossIndexAnalyzerEnabled>false</ossIndexAnalyzerEnabled>
