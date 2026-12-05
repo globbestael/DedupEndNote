@@ -269,7 +269,7 @@
 			<plugin>
 				<groupId>org.owasp</groupId>
 				<artifactId>dependency-check-maven</artifactId>
-				<version>12.1.1</version>
+				<version>13.0.0</version>
 				<configuration>
 					<!-- Fail on CVSS score >= 7 (High). Adjust if false positives accumulate. -->
 					<failBuildOnCVSS>7</failBuildOnCVSS>
@@ -278,7 +278,7 @@
 					<!-- <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey> -->
 					<!-- Sonatype OSS Index requires authentication and rate-limits anonymous use;
 					     NVD is sufficient as the primary vulnerability source. -->
-					<ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
+					<ossIndexAnalyzerEnabled>false</ossIndexAnalyzerEnabled>
 				</configuration>
 			</plugin>
 			<plugin>
