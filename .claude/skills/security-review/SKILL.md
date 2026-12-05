@@ -7,7 +7,7 @@ description: Runs a full security review of DedupEndNote covering OWASP Top 10 p
 
 ## Application context (read before reviewing)
 
-- Spring Boot 4.2 / Java 21, `server.port` 9777 (the app itself speaks plain HTTP), fat JAR, no authentication — intentional public tool
+- Spring Boot 4.2 / Java 25, local `server.port` 9777 (the app itself speaks plain HTTP), fat JAR, no authentication — intentional public tool
 - Production (https://dedupendnote.nl): a Plesk nginx reverse proxy terminates TLS and forwards to `127.0.0.1:9777`; see `docs/https-setup.md`. Port 9777 is still reachable directly for now (closing it is an open decision)
 - 150 MB upload limit; virtual threads for concurrent dedup runs; WebSocket progress reporting
 - All uploads land in a single shared directory — no per-user or per-session isolation

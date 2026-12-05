@@ -34,8 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # JDK 25 like local development: NullAway in JSpecify mode (pom.xml) needs JDK 22+ to run.
-      # The code still compiles for Java 21 (<release>21</release> in pom.xml).
+      # JDK 25 like local development
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

@@ -15,7 +15,7 @@ DedupEndNote is available at https://dedupendnote.nl
 * Import the result file into a new EndNote or Zotero database
 
 ### Building your own version
-DedupEndNote is a Java web application (Java 21, Spring Boot 3.5.6, fat jar). It can be started locally with:
+DedupEndNote is a Java web application (Java 25, Spring Boot 4.2.0, fat jar). It can be started locally with:
 ```
     java -jar DedupEndNote.jar
 ```

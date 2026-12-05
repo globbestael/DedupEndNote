@@ -19,7 +19,7 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
- 		<java.version>21</java.version>
+ 		<java.version>25</java.version>
 		<maven.build.timestamp.format>yyyy-MM-dd</maven.build.timestamp.format>
 		<build.date>${maven.build.timestamp}</build.date>
 		<!-- Empty default so @{argLine} resolves safely when JaCoCo is skipped -->
@@ -223,7 +223,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.16.0</version>
 				<configuration>
-					<release>21</release>
+					<release>25</release>
 					<encoding>UTF-8</encoding>
 					<fork>true</fork>
 					<compilerArgs>
