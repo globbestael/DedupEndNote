@@ -23,6 +23,12 @@ and the application will be available at
 ```
     http://localhost:9777
 ```
+
+### Security checks and dependencies
+* Every pull request is checked by SpotBugs with Find Security Bugs (OWASP Top 10 patterns) in CI.
+* Before a release the dependencies are scanned for known vulnerabilities with [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/) (`./mvnw dependency-check:check`). This needs a free NVD API key in the `NVD_API_KEY` environment variable. This product uses the NVD API but is not endorsed or certified by the NVD.
+* Dependencies and GitHub Actions are kept current with [Dependabot](https://docs.github.com/en/code-security/dependabot).
+
 ## Why DedupEndNote?
 Deduplication in EndNote and Zotero misses many duplicate records.
 Building and maintaining a Journals List within Endnote can partly solve this problem,
