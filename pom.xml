@@ -22,6 +22,7 @@
  		<java.version>25</java.version>
 		<maven.build.timestamp.format>yyyy-MM-dd</maven.build.timestamp.format>
 		<build.date>${maven.build.timestamp}</build.date>
+		<project.build.outputTimestamp>${build.date}T00:00:00Z</project.build.outputTimestamp>
 		<!-- Empty default so @{argLine} resolves safely when JaCoCo is skipped -->
 		<argLine></argLine>
 	</properties>
