@@ -10,7 +10,7 @@
 
 			connect();
 
-			$('#fileUpload1').on('change', function(event) {
+			$('#fileUpload1').on('change', function (event) {
 				var file = event.target.files[0];
 				if (!file) return;
 				if (file.size > 150 * 1024 * 1024) {
@@ -21,7 +21,7 @@
 				uploadWithXHR(
 					new FormData(document.getElementById('upload_form')),
 					'/uploadFile',
-					function() {
+					function () {
 						showProgress(0);
 						$("#deduplicationModeResultFile").val($("input[name='deduplicationMode']:checked").val());
 						$('#results').html($('<span>').text('File ' + file.name + ' has been uploaded'));
@@ -32,7 +32,7 @@
 						markAsActive('#step2');
 						showDiv('#step2-progress');
 					},
-					function(xhr) {
+					function (xhr) {
 						var response = JSON.parse(xhr.responseText);
 						$('#results').html($('<span>').text(response.result));
 						$('#results').addClass('alert-danger');
@@ -100,6 +100,12 @@
 	<th:block th:replace="~{fragments :: navbar('Deduplicate 2 files', '/twofiles', '/')}"></th:block>
 
 	<div class="container" style="padding-top: 4.5rem;">
+		<div class="row">
+			<div class="col-8 offset-2 alert alert-danger">Please use the URL
+				<a href="https://dedupendnote.nl">https://dedupendnote.nl</a>,<br />the old URLs http://dedupendnote.nl
+				and http://dedupendnote.nl:9777 will be removed in the near future
+			</div>
+		</div>
 		<div class="row">
 			<div class="col-8 offset-2">
 				<h1 class="mb-1">Deduplicate 1 file</h1>

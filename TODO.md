@@ -264,12 +264,3 @@ Complicating factors:
 - there are some open issues which partly overlap with the above?
 - the latest architecture review at @docs/architecture-review-2026-11-12.html is still open, only candidate 2 has been handled. Some of the other candidates may overlap or interfere with the above.
 
-This is quite a big story, and there are a fair amount of open issues (and some overlap with this story). And we want to make a new release.
-Please advise.
-------------
-The current program in its default form deduplicates the bibliographic items of an input file, with intermediate results as (1) bibliographic item x IS a duplicate of bibliographic item Y or (2) IS NOT a duplicate of any bibliographic item. So it uses a binary decision. One possible alternative would be to add as outcome: (3) bibliographic item X is probably / possibly a diplicate of bibliographic item Z (or even use diferent levels of probability). The user 
-
-Within LLMs decision models like Jev or Laya are a recent addition. The Noul (YesNoQuestion) outcome type is comparable with the outcome of our DuplicateMatcher::areDuplicates method. If we would expand the program so that e.g. the Mark Mode could  also say if 2 bibliographic items are probably duplicates of each other, then this would be comparable to the Score outome type of those decision models.
-In this sense these decision models could be an interesting alternative implmentation to examine.
-However: the number of pairs of bibliographic items that we will have to offer to the models could be prohibitive (too expensive with Jev, too slow for Laya). But most of the possible pairs within that Cartesian product are a clear waste of effort: a preprocessing comparison could weed them out (e.g. if year of publication is more than 1 year apart).
-Do you think we should research these decision model for this project?
