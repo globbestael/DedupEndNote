@@ -14,7 +14,7 @@ Update CLAUDE.md (same commit as the code change) when any of the following chan
 - Architectural pattern added or removed (naming conventions, path helpers)
 - New code quality plugin added
 - Release workflow or version-management mechanism changed → update `docs/release.md`
-- Dependabot track changed (Workflow, "Dependabot PRs", `.claude/skills/dependabot-pr/`, `bin/merge-pr.sh` gate, `.github/dependabot.yml` grouping) → also update ADR-0011
+- Dependabot track changed (Workflow, Dependabot bullet, `.claude/skills/dependabot-pr/`, `bin/merge-pr.sh` gate, `.github/dependabot.yml` grouping) → also update ADR-0011
 - Doc file added to `docs/` or existing one renamed/removed (documentation map section)
 
 ## Documentation map
@@ -171,7 +171,7 @@ The PR workflow (issue, branch, PR, review, merge) is in the Home Repo's `docs/w
 - **Verify** before opening the PR: `./mvnw test -Punit-tests` and `./mvnw test -Pintegration-tests`; run `-Pvalidation-tests` for changes to the algorithm. Update the docs listed in "Keeping this file current".
 - **Open a PR** using `.github/pull_request_template.md`: `Closes #<issue>`, a short Summary, and the checklists.
 - **Review**: the Standards agent reads `CODING_STANDARDS.md` in full. For a diff that touches nothing under `src/` (config, docs, scripts) one combined Standards + Spec pass, by a single subagent or inline, is enough; a diff that touches `src/` keeps the two parallel agents.
-- **Merge**: `bin/merge-pr.sh` also accepts a `Verified:` SHA for a Dependabot PR (see "Dependabot PRs").
+- **Merge**: `bin/merge-pr.sh` also accepts a `Verified:` SHA for a Dependabot PR (see the Dependabot bullet below).
 - **Dependabot PRs take a lighter track** (author `app/dependabot`). Issue, branch and `code-review` do not apply: follow the `dependabot-pr` skill and post its verification report as a PR comment. The gate and the reasons are in `bin/merge-pr.sh` and [ADR-0011](docs/adr/0011-dependabot-verification-track.md).
 
 `CITATION.cff` is regenerated on every build (the `date-released` field changes daily): don't commit it except as part of a release.
