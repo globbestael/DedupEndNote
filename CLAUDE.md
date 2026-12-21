@@ -13,9 +13,8 @@ Update CLAUDE.md (same commit as the code change) when any of the following chan
 - Build command, Maven profile, or port changed (commands / configuration sections)
 - Architectural pattern added or removed (naming conventions, path helpers)
 - New code quality plugin added
-- Plan-file naming convention changed (plans section)
 - Release workflow or version-management mechanism changed → update `docs/release.md`
-- Dependabot track changed (Workflow step 8, `.claude/skills/dependabot-pr/`, `bin/merge-pr.sh` gate, `.github/dependabot.yml` grouping) → also update ADR-0011
+- Dependabot track changed (Workflow, "Dependabot PRs", `.claude/skills/dependabot-pr/`, `bin/merge-pr.sh` gate, `.github/dependabot.yml` grouping) → also update ADR-0011
 - Doc file added to `docs/` or existing one renamed/removed (documentation map section)
 
 ## Documentation map
@@ -163,22 +162,17 @@ Note: `-Pintegration-tests` excludes `integration/browser/`; `-Pall-integration-
 
 ## Plans
 
-Executed implementation plans are saved in `.plans/` at the repo root. Each file is a Markdown document describing context, changes made, files modified, and how to verify.
-
-Filename format: `YYYY-MM-DD-HHMM-<slug>.md`, where the date/time is the commit time of the plan's execution (local time, minute precision). This makes the folder strictly sortable by filename alone — no `git log` needed to disambiguate plans committed on the same day.
+Executed plans follow the shared convention in the Home Repo's `AGENTS.md` (`~/repos/home-repos`): `.plans/YYYY-MM-DD-HHMM-<slug>.md`.
 
 ## Workflow
 
-Work is tracked as GitHub issues and delivered as pull requests. `main` only changes through merged PRs.
+The PR workflow (issue, branch, PR, review, merge) is in the Home Repo's `docs/workflow.md` (`~/repos/home-repos/docs/workflow.md`). This repo adds:
 
-1. **Issue first.** Non-trivial work starts from a GitHub issue. After a grilling session that ends in a non-trivial design, ask whether to file an issue before implementing.
-2. **Branch per issue**, created from an up-to-date `main`, named `<issue-number>-<slug>` (e.g. `81-duplicate-matcher`). No long-lived feature branches.
-3. **Implement** on that branch. Agents make code changes only: never commit or push unless explicitly asked, even when an executed plan's verification section mentions a commit.
-4. **Verify** before opening the PR: `./mvnw test -Punit-tests` and `./mvnw test -Pintegration-tests`; run `-Pvalidation-tests` for changes to the algorithm. Update the docs listed in "Keeping this file current".
-5. **Open a PR** to `main` using `.github/pull_request_template.md`. The agent writes the whole description: `Closes #<issue>`, a short Summary, and the checklists.
-6. **Review** the PR's head commit with `/mattpocock-skills:code-review <PR#>` (Standards + Spec, with the issue as the spec; the Standards agent reads `CODING_STANDARDS.md` in full). For a diff that touches nothing under `src/` (config, docs, scripts) one combined Standards + Spec pass, by a single subagent or inline, is enough; a diff that touches `src/` keeps the two parallel agents. Put each review's findings in the PR: the first in the description when opening it, a later one as a comment. When a fix round supersedes the first review before anything was posted, the description holds both rounds under the newest `Reviewed:` SHA; a comment is for a review of a PR that has already been described and reviewed. Each starts with a line `Reviewed: <full 40-character SHA>` naming the head commit it reviewed, then what was fixed and what was left. Review again after every change to the diff since the last review, a fix from the review itself included.
-7. **Merge** only with `bin/merge-pr.sh <PR#>`, and only when the user asks. It merges only when the newest `Reviewed:` SHA (`Verified:` for a Dependabot PR, step 8) is the PR's head and CI passed. It uses a **merge commit** (not squash or rebase), so per-step commits stay visible and plan-file timestamps (see "Plans") stay valid, deletes the branch on GitHub and locally, and returns to an up-to-date `main`. Never use `gh pr merge` directly: `.claude/settings.json` denies it.
-8. **Dependabot PRs take a lighter track** (author `app/dependabot`). Steps 1-6 do not apply: follow the `dependabot-pr` skill and post its verification report as a PR comment. The gate and the reasons are in `bin/merge-pr.sh` and [ADR-0011](docs/adr/0011-dependabot-verification-track.md).
+- **Verify** before opening the PR: `./mvnw test -Punit-tests` and `./mvnw test -Pintegration-tests`; run `-Pvalidation-tests` for changes to the algorithm. Update the docs listed in "Keeping this file current".
+- **Open a PR** using `.github/pull_request_template.md`: `Closes #<issue>`, a short Summary, and the checklists.
+- **Review**: the Standards agent reads `CODING_STANDARDS.md` in full. For a diff that touches nothing under `src/` (config, docs, scripts) one combined Standards + Spec pass, by a single subagent or inline, is enough; a diff that touches `src/` keeps the two parallel agents.
+- **Merge**: `bin/merge-pr.sh` also accepts a `Verified:` SHA for a Dependabot PR (see "Dependabot PRs").
+- **Dependabot PRs take a lighter track** (author `app/dependabot`). Issue, branch and `code-review` do not apply: follow the `dependabot-pr` skill and post its verification report as a PR comment. The gate and the reasons are in `bin/merge-pr.sh` and [ADR-0011](docs/adr/0011-dependabot-verification-track.md).
 
 `CITATION.cff` is regenerated on every build (the `date-released` field changes daily): don't commit it except as part of a release.
 

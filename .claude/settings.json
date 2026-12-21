@@ -1,12 +1,4 @@
 {
-    "permissions": {
-        "allow": [
-            "Bash(bin/merge-pr.sh:*)"
-        ],
-        "deny": [
-            "Bash(gh pr merge:*)"
-        ]
-    },
     "extraKnownMarketplaces": {
         "mattpocock": {
             "source": {

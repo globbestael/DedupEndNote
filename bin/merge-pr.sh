@@ -16,7 +16,7 @@
 # Then merges with a merge commit, deletes the branch on GitHub and locally,
 # switches to main, prunes remote-tracking refs and pulls.
 #
-# Agents merge only through this script: .claude/settings.json denies a direct
+# Agents merge only through this script: ~/.claude/settings.json denies a direct
 # `gh pr merge`.
 #
 # Usage: bin/merge-pr.sh <PR number>
