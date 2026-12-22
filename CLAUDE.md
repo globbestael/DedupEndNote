@@ -162,11 +162,11 @@ Note: `-Pintegration-tests` excludes `integration/browser/`; `-Pall-integration-
 
 ## Plans
 
-Executed plans follow the shared convention in the Home Repo's `AGENTS.md` (`~/repos/home-repos`): `.plans/YYYY-MM-DD-HHMM-<slug>.md`.
+Executed plans follow the shared convention in the Home Repo's `AGENTS.md` (`~/repos/home-repo`): `.plans/YYYY-MM-DD-HHMM-<slug>.md`.
 
 ## Workflow
 
-The PR workflow (issue, branch, PR, review, merge) is in the Home Repo's `docs/workflow.md` (`~/repos/home-repos/docs/workflow.md`). This repo adds:
+The PR workflow (issue, branch, PR, review, merge) is in the Home Repo's `docs/workflow.md` (`~/repos/home-repo/docs/workflow.md`). This repo adds:
 
 - **Verify** before opening the PR: `./mvnw test -Punit-tests` and `./mvnw test -Pintegration-tests`; run `-Pvalidation-tests` for changes to the algorithm. Update the docs listed in "Keeping this file current".
 - **Open a PR** using `.github/pull_request_template.md`: `Closes #<issue>`, a short Summary, and the checklists.
