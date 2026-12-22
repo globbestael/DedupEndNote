@@ -20,7 +20,9 @@ A PR whose author is Dependabot (`app/dependabot` in `gh`) takes a lighter track
 4. `bin/merge-pr.sh` requires that line instead of `Reviewed:` when the author is Dependabot. The rest
    of the gate is unchanged: the newest marker must name the PR's head, CI must pass, and merging
    happens only when the user asks. A `Verified:` line never satisfies the gate for any other author,
-   and a `Reviewed:` line does not satisfy it for Dependabot.
+   and a `Reviewed:` line does not satisfy it for Dependabot. A marker line of either kind counts only
+   when an account with write access to the repository wrote it, because anyone can comment on a
+   public repository.
 5. `.github/dependabot.yml` groups all minor and patch updates of the Maven ecosystem into one PR;
    majors stay separate. The `spring` and `openrewrite` groups remain. Fewer PRs means fewer
    verification reports, and a major bump needs its own release-notes read, so it must not hide in a
