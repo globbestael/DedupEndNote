@@ -101,7 +101,7 @@
 		<dependency>
 			<groupId>com.microsoft.playwright</groupId>
 			<artifactId>playwright</artifactId>
-			<version>1.65.1</version>
+			<version>1.66.1</version>
 			<scope>test</scope>
 		</dependency>
 		<!--  
@@ -257,7 +257,7 @@
 						<path>
 							<groupId>com.google.errorprone</groupId>
 							<artifactId>error_prone_core</artifactId>
-							<version>2.53.0</version>
+							<version>2.54.0</version>
 						</path>
 						<path>
 							<groupId>com.uber.nullaway</groupId>
@@ -270,7 +270,7 @@
 			<plugin>
 				<groupId>org.owasp</groupId>
 				<artifactId>dependency-check-maven</artifactId>
-				<version>13.0.0</version>
+				<version>13.1.0</version>
 				<configuration>
 					<!-- Fail on CVSS score >= 7 (High). Adjust if false positives accumulate. -->
 					<failBuildOnCVSS>7</failBuildOnCVSS>
